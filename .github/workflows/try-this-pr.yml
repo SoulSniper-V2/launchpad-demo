@@ -1,7 +1,7 @@
 name: Try this PR
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 
 permissions:
@@ -18,13 +18,21 @@ jobs:
             const { owner, repo } = context.repo;
             const sha = pr.head.sha;
             const url = `https://run-on-boat.vercel.app/run?repo=${owner}/${repo}&pr=${pr.number}&sha=${sha}`;
+            const badge = `[![Try this PR](https://run-on-boat.vercel.app/badge-pr.svg)](${url})`;
             const body = [
               "<!-- try-this-pr -->",
-              `[![Try this PR](https://run-on-boat.vercel.app/badge-pr.svg)](${url})`,
+              badge,
               "",
               `Runs \`${sha.slice(0, 7)}\` in a fresh sandbox on your own boat or instabox account, live in about a minute. Nothing to check out.`,
             ].join("\n");
-            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number });
-            const mine = comments.find((c) => c.body?.includes("<!-- try-this-pr -->"));
-            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
-            else await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+            await core.summary.addRaw(body).write();
+            try {
+              const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number });
+              const mine = comments.find((c) => c.body?.includes("<!-- try-this-pr -->"));
+              if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+              else await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+            } catch (e) {
+              // A PR from a fork has a read-only token: the link stays in the summary.
+              if (e.status !== 403) throw e;
+              core.notice(`Try this PR: ${url}`);
+            }
