@@ -8,6 +8,6 @@ Click the button, sign in with boat or instabox, and this repo starts in a sandb
 
 Every pull request gets a **Try this PR** badge too (see [.github/workflows/try-this-pr.yml](.github/workflows/try-this-pr.yml)): it runs that PR's exact commit, live, without checking out the branch.
 
-Make a button for your own repo at [run-on-boat.vercel.app](https://run-on-boat.vercel.app). Source: [SoulSniper-V2/run-on-boat](https://github.com/SoulSniper-V2/run-on-boat).
+Make a button for your own repo at [run-on-boat.vercel.app](https://run-on-boat.vercel.app). Source: [SoulSniper-V2/launchpad](https://github.com/SoulSniper-V2/launchpad).
 
 Run it locally: `npm run dev`.
