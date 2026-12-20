@@ -29,11 +29,12 @@ const page = () => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hello from a sandbox</title>
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b14;color:#e8edf6;
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fbfaf6;color:#10162a;
        font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-  .card{max-width:560px;padding:32px;border:1px solid #1e2a42;border-radius:14px;background:#0d1422}
-  h1{margin:0 0 8px;font-size:30px} .m{color:#8b97ad} code{color:#5eead4}
-  dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:18px 0 0} dt{color:#8b97ad}
+  .card{max-width:620px;padding:44px;border:1px solid #e6e2d8;border-radius:18px;background:#fff;
+        box-shadow:0 40px 80px -48px rgba(29,47,140,.45)}
+  h1{margin:0 0 12px;font-size:64px;line-height:1;letter-spacing:-.04em;color:#2d43c6} .m{color:#5d6478} code{color:#2d43c6}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:22px 0 0} dt{color:#5d6478}
 </style></head><body><div class="card">
   <h1>It runs. ⛵</h1>
   <p class="m">This page is served from a sandbox that the <b>Run on boat</b> button started on the boat or
@@ -47,7 +48,7 @@ const page = () => `<!doctype html>
     <dt>Up for</dt><dd><code>${Math.round((Date.now() - started) / 1000)} s</code></dd>
   </dl>
   <p class="m" style="margin-top:22px">Add the button to your own repo:
-  <a style="color:#5eead4" href="https://run-on-boat.vercel.app">run-on-boat.vercel.app</a></p>
+  <a style="color:#2d43c6" href="https://run-on-boat.vercel.app">run-on-boat.vercel.app</a></p>
 </div></body></html>`;
 
 createServer((req, res) => {
