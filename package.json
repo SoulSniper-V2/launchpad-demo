@@ -1,8 +1,8 @@
 {
-  "name": "run-on-boat-demo",
+  "name": "launchpad-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "The smallest app for trying the Run on boat button.",
+  "description": "The smallest app for trying the Launchpad run button.",
   "license": "MIT",
   "scripts": {
     "dev": "node server.js",

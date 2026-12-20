@@ -36,9 +36,9 @@ const page = () => `<!doctype html>
   h1{margin:0 0 12px;font-size:64px;line-height:1;letter-spacing:-.04em;color:#2d43c6} .m{color:#5d6478} code{color:#2d43c6}
   dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:22px 0 0} dt{color:#5d6478}
 </style></head><body><div class="card">
-  <h1>It runs. ⛵</h1>
-  <p class="m">This page is served from a sandbox that the <b>Run on boat</b> button started on the boat or
-  instabox account of whoever clicked it.</p>
+  <h1>It runs.</h1>
+  <p class="m">This page is served from a sandbox that the <b>Launchpad</b> button started on the instabox or
+  boat account of whoever clicked it.</p>
   <dl>
     <dt>Commit</dt><dd><code>${commit}</code></dd>
     <dt>Host</dt><dd><code>${os.hostname()}</code></dd>
@@ -48,7 +48,7 @@ const page = () => `<!doctype html>
     <dt>Up for</dt><dd><code>${Math.round((Date.now() - started) / 1000)} s</code></dd>
   </dl>
   <p class="m" style="margin-top:22px">Add the button to your own repo:
-  <a style="color:#2d43c6" href="https://run-on-boat.vercel.app">run-on-boat.vercel.app</a></p>
+  <a style="color:#2d43c6" href="https://trylaunchpad.vercel.app">trylaunchpad.vercel.app</a></p>
 </div></body></html>`;
 
 createServer((req, res) => {

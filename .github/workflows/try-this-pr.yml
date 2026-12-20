@@ -17,8 +17,8 @@ jobs:
             const pr = context.payload.pull_request;
             const { owner, repo } = context.repo;
             const sha = pr.head.sha;
-            const url = `https://run-on-boat.vercel.app/run?repo=${owner}/${repo}&pr=${pr.number}&sha=${sha}`;
-            const badge = `[![Try this PR](https://run-on-boat.vercel.app/badge-pr.svg)](${url})`;
+            const url = `https://trylaunchpad.vercel.app/run?repo=${owner}/${repo}&pr=${pr.number}&sha=${sha}`;
+            const badge = `[![Try this PR](https://trylaunchpad.vercel.app/badge-pr.svg)](${url})`;
             const body = [
               "<!-- try-this-pr -->",
               badge,
